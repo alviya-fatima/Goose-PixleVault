@@ -78,7 +78,7 @@ wsServer.on('connection', (ws) => {
     ws.close(1000, 'error');
   };
 
-  ws.on('message', (raw) => {
+  const onMessage = (raw) => {
     let msg;
     try {
       msg = JSON.parse(raw);
@@ -140,6 +140,11 @@ wsServer.on('connection', (ws) => {
       default:
         break;
     }
+  };
+  ws.on('message', (raw) => {
+    try {
+      onMessage(raw);
+    } catch {}
   });
 
   ws.on('close', () => hub.handleClose(session));
