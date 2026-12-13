@@ -29,13 +29,14 @@ function resolveStatic(urlPath) {
   if (pathname === '/index.html' || pathname === '/favicon.svg') {
     return path.join(ROOT, pathname);
   }
-  const m = pathname.match(/^\/(css|js)\/([A-Za-z0-9._-]+)$/);
+  const m = pathname.match(/^\/(css|js|avatars)\/([A-Za-z0-9._-]+)$/);
   if (!m) return null;
   const dir = path.join(ROOT, m[1]);
   const file = path.join(dir, m[2]);
   if (!file.startsWith(dir + path.sep)) return null;
   const ext = path.extname(file).toLowerCase();
   if (!MIME[ext]) return null;
+  if (m[1] === 'avatars' && ext !== '.png') return null;
   return file;
 }
 

@@ -363,9 +363,11 @@ code {
   background: var(--paper);
   border: 2px solid rgba(29, 53, 87, .35);
   border-radius: 8px 10px 7px 9px;
+  overflow: hidden;
   cursor: pointer;
   transition: transform .06s, background .1s;
 }
+.avatar-option .avatar-img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 .avatar-option:hover { background: var(--paper-2); transform: rotate(-4deg) scale(1.08); }
 .avatar-option.selected {
   background: var(--goose-2);
@@ -567,6 +569,15 @@ code {
   border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
   box-shadow: 2px 2px 0 var(--c, var(--shadow));
   overflow: visible;
+}
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+  pointer-events: none;
 }
 .avatar-sm { width: 28px; height: 28px; font-size: 15px; box-shadow: 1.5px 1.5px 0 var(--c, var(--shadow)); }
 .avatar-md { width: 36px; height: 36px; font-size: 20px; }

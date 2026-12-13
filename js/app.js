@@ -1,11 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
 
-  const AVATARS = [
-    '🦢', '🐤', '🐸', '🦊', '🐼', '🐯', '🦄', '🐙', '🐳', '🐝',
-    '🦖', '🐧', '🐱', '🐶', '🐨', '🦁', '🐢', '🐹', '🍕', '🎨',
-    '🚀', '👾', '🌵', '⭐'
-  ];
+  const AVATARS = Array.from({ length: 25 }, (_, i) => 'goose_' + String(i + 1).padStart(2, '0'));
   const PALETTE = [
     '#1f2937', '#6b7280', '#ef4444', '#f97316', '#eab308', '#84cc16',
     '#22c55e', '#14b8a6', '#06b6d4', '#3b82f6', '#6366f1', '#8b5cf6',
@@ -38,6 +34,11 @@
       '"': '&quot;',
       "'": '&#39;'
     }[ch]));
+  }
+
+  function avatarSrc(avatar) {
+    const id = AVATARS.includes(avatar) ? avatar : AVATARS[0];
+    return '/avatars/' + id + '.png';
   }
 
   function send(obj) {
@@ -135,13 +136,19 @@
   function buildAvatarGrid() {
     const grid = $('avatar-grid');
     grid.innerHTML = '';
-    AVATARS.forEach((avatar) => {
+    AVATARS.forEach((avatar, i) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'avatar-option';
-      btn.textContent = avatar;
       btn.dataset.avatar = avatar;
-      btn.setAttribute('aria-label', 'Avatar ' + avatar);
+      btn.title = 'Goose ' + (i + 1);
+      btn.setAttribute('aria-label', 'Goose avatar ' + (i + 1));
+      const img = document.createElement('img');
+      img.className = 'avatar-img';
+      img.src = avatarSrc(avatar);
+      img.alt = '';
+      img.draggable = false;
+      btn.appendChild(img);
       btn.addEventListener('click', () => selectAvatar(avatar));
       grid.appendChild(btn);
     });
@@ -523,7 +530,7 @@
     const list = st.players
       .map(
         (p) => `<div class="lobby-player ${p.isHost ? 'is-host' : ''}">
-          <span class="avatar avatar-md" style="--c:${p.color}">${esc(p.avatar)}</span>
+          <span class="avatar avatar-md" style="--c:${p.color}"><img class="avatar-img" src="${avatarSrc(p.avatar)}" alt="" draggable="false"></span>
           <span class="lp-name">${esc(p.name)}${p.id === st.youId ? ' <em class="you-tag">you</em>' : ''}</span>
           ${p.isHost ? '<span class="host-badge">👑 host</span>' : ''}
         </div>`
@@ -616,7 +623,7 @@
             : '';
         return `<li class="${cls.join(' ')}">
           <span class="gp-rank">${i + 1}</span>
-          <span class="avatar avatar-sm" style="--c:${p.color}">${esc(p.avatar)}</span>
+          <span class="avatar avatar-sm" style="--c:${p.color}"><img class="avatar-img" src="${avatarSrc(p.avatar)}" alt="" draggable="false"></span>
           <span class="gp-name">${esc(p.name)}${p.id === you ? ' <em class="you-tag">you</em>' : ''}</span>
           <span class="gp-icons">${drawIcon}${okIcon}</span>
           <span class="gp-score">${p.score}</span>
@@ -737,7 +744,7 @@
         const medal = r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : '🥉';
         return `<div class="podium-spot place-${r.rank}">
           <div class="podium-medal">${medal}</div>
-          <div class="avatar avatar-lg" style="--c:${r.color}">${esc(r.avatar)}${
+          <div class="avatar avatar-lg" style="--c:${r.color}"><img class="avatar-img" src="${avatarSrc(r.avatar)}" alt="" draggable="false">${
             r.rank === 1 ? '<span class="podium-crown">👑</span>' : ''
           }</div>
           <div class="podium-name">${esc(r.name)}${r.id === st.youId ? ' <em class="you-tag">you</em>' : ''}</div>
@@ -752,7 +759,7 @@
           .map(
             (r) => `<div class="result-row">
               <span class="rr-rank">#${r.rank}</span>
-              <span class="avatar avatar-sm" style="--c:${r.color}">${esc(r.avatar)}</span>
+              <span class="avatar avatar-sm" style="--c:${r.color}"><img class="avatar-img" src="${avatarSrc(r.avatar)}" alt="" draggable="false"></span>
               <span class="rr-name">${esc(r.name)}${r.id === st.youId ? ' <em class="you-tag">you</em>' : ''}</span>
               <span class="rr-score">${r.score} pts</span>
             </div>`
@@ -810,7 +817,7 @@
       el.textContent = entry.text;
     } else if (entry.type === 'correct') {
       el.className = 'chat-entry chat-correct';
-      el.innerHTML = `<span class="chat-avatar" style="--c:${entry.color}">${esc(entry.avatar)}</span>
+      el.innerHTML = `<span class="chat-avatar" style="--c:${entry.color}"><img class="avatar-img" src="${avatarSrc(entry.avatar)}" alt="" draggable="false"></span>
         <span class="chat-text"><b>${esc(entry.name)}</b> guessed the word! <span class="chat-pts">+${entry.points}</span></span>`;
       Sound.play('correct');
     } else {
