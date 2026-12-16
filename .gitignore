@@ -1,8 +1,6 @@
-_autocode/
 node_modules/
 *.log
 .vscode/
 Thumbs.db
 desktop.ini
 .DS_Store
-.thevibehosting*

@@ -93,7 +93,7 @@
     $('privacy-public').setAttribute('aria-pressed', String(roomIsPublic));
     $('btn-create').textContent = roomIsPublic ? 'Create public room' : 'Create private room';
     $('privacy-note').textContent = roomIsPublic
-      ? 'Anyone can join it from the home page — no code needed. Friends can still use the code too.'
+      ? 'Anyone can join it from the home page, no code needed. Friends can still use the code too.'
       : 'Only people you give the 4-letter code to can join.';
   }
 
@@ -239,7 +239,7 @@
       mascot.classList.add('honk');
       clearTimeout(mascotTimer);
       mascotTimer = setTimeout(() => mascot.classList.remove('honk'), 480);
-      const lines = ['Honk!', 'Honk honk!', 'Hooonk! 🪿', 'Honk if you love doodling!', 'Beep honk!', 'Honk! Your turn to draw.'];
+      const lines = ['Honk!', 'Honk honk!', 'Hooonk!', 'Honk if you love doodling!', 'Beep honk!', 'Honk! Your turn to draw.'];
       const bubble = $('mascot-bubble');
       bubble.textContent = lines[Math.floor(Math.random() * lines.length)];
       bubble.classList.add('show');
@@ -272,7 +272,7 @@
       const url = location.origin + location.pathname + '?room=' + room.code;
       try {
         await navigator.clipboard.writeText(url);
-        toast('Invite link copied! 📋');
+        toast('Invite link copied');
       } catch {
         toast('Invite link: ' + url);
       }
@@ -348,7 +348,7 @@
       }
     }
     if (!location.host) {
-      toast('Start the server first with: node server.js — then open http://localhost:3000');
+      toast('Start the server first with: node server.js, then open http://localhost:3000');
       return;
     }
     savePrefs(name);
@@ -524,7 +524,7 @@
     badge.textContent = isPublic ? '🌍 public room' : '🔒 private room';
     badge.className = 'privacy-pill ' + (isPublic ? 'is-public' : 'is-private');
     $('lobby-share-hint').textContent = isPublic
-      ? 'Anyone can join this public room from the home page — or with the code below.'
+      ? 'Anyone can join this public room from the home page, or with the code below.'
       : 'Share the code so friends can join.';
     $('lobby-count').textContent = st.players.length + '/10';
     const list = st.players
@@ -537,7 +537,7 @@
       )
       .join('');
     $('lobby-players').innerHTML =
-      list + (st.players.length < 10 ? '<div class="lobby-empty">Waiting for more players…</div>' : '');
+      list + (st.players.length < 10 ? '<div class="lobby-empty">Waiting for more players...</div>' : '');
     $('rounds-val').textContent = st.settings.rounds;
     $('time-val').textContent = st.settings.drawTime + 's';
     document.querySelectorAll('.stepper-btn').forEach((b) => {
@@ -571,13 +571,13 @@
         sub = 'Pick a word from the popup';
         wd.classList.add('is-drawer');
       } else {
-        display = (drawer ? drawer.name : 'Someone') + ' is choosing a word…';
+        display = (drawer ? drawer.name : 'Someone') + ' is choosing a word...';
         sub = 'Get ready to guess!';
       }
     } else if (st.phase === 'drawing') {
       if (iAmDrawer) {
         display = st.wordDisplay;
-        sub = 'You are drawing — no guessing!';
+        sub = 'You are drawing, no guessing!';
         wd.classList.add('is-drawer');
       } else {
         display = st.wordDisplay;
@@ -585,7 +585,7 @@
         wd.classList.add('is-mask');
       }
     } else if (st.phase === 'turnEnd') {
-      display = 'Next turn…';
+      display = 'Next turn...';
       sub = '';
     } else if (st.phase === 'gameEnd') {
       display = 'Game over!';
@@ -605,7 +605,7 @@
     ttext.textContent =
       st.phase === 'choosing' || st.phase === 'drawing' || st.phase === 'turnEnd'
         ? String(left)
-        : '–';
+        : '-';
     ring.classList.toggle('low', st.phase === 'drawing' && left <= 10);
     ring.classList.toggle('idle', st.phase === 'gameEnd');
 
@@ -645,12 +645,12 @@
         bt.textContent = 'Turn over!';
       }
       const reasons = {
-        timeUp: "⏰ Time's up!",
-        allGuessed: '🎉 Everyone guessed it!',
+        timeUp: "Time's up!",
+        allGuessed: 'Everyone guessed it!',
         drawerLeft: 'The drawer left the game.'
       };
       $('turn-banner-sub').textContent =
-        (reasons[st.turn.reason] || '') + (st.phase === 'turnEnd' ? ' Next turn loading…' : '');
+        (reasons[st.turn.reason] || '') + (st.phase === 'turnEnd' ? ' Next turn loading...' : '');
     } else {
       banner.classList.add('hidden');
     }
@@ -662,22 +662,22 @@
     let noteText = '';
     if (st.phase === 'drawing') {
       if (iAmDrawer) {
-        noteText = "✏️ You're drawing — you can't guess your own word!";
+        noteText = "You're drawing, so you can't guess your own word!";
       } else if (me && me.guessed) {
-        noteText = '🎉 You guessed it — hang tight for the next turn.';
+        noteText = 'You guessed it! Hang tight for the next turn.';
       } else {
         canGuess = true;
       }
     } else if (st.phase === 'choosing') {
-      noteText = '🤔 Waiting for a word to be picked…';
+      noteText = 'Waiting for a word to be picked...';
     } else if (st.phase === 'turnEnd') {
-      noteText = '⏳ Next turn loading…';
+      noteText = 'Next turn loading...';
     }
     form.classList.toggle('hidden', !canGuess);
     note.classList.toggle('hidden', canGuess);
     if (!canGuess) note.textContent = noteText || '';
     if (canGuess) {
-      $('guess-input').placeholder = `Guess ${drawer ? drawer.name + "'s" : 'the'} word…`;
+      $('guess-input').placeholder = `Guess ${drawer ? drawer.name + "'s" : 'the'} word...`;
     }
 
     handleWordChoices(st, iAmDrawer);
@@ -710,7 +710,7 @@
           wrap.appendChild(btn);
         });
       }
-      $('choose-count').textContent = `Auto-picking in ${st.turn.timeLeft}s…`;
+      $('choose-count').textContent = `Auto-picking in ${st.turn.timeLeft}s...`;
     } else {
       hideOverlay('overlay-word');
       choicesKey = null;

@@ -91,12 +91,14 @@ wsServer.on('connection', (ws) => {
 
     if (type === 'create' || type === 'join' || type === 'public') {
       if (session.room) return;
-      const result =
-        type === 'create'
-          ? hub.createRoom(ws, msg.name, msg.avatar, msg.isPublic)
-          : type === 'public'
-            ? hub.joinPublic(ws, msg.name, msg.avatar)
-            : hub.joinRoom(ws, msg.code, msg.name, msg.avatar);
+      let result;
+      if (type === 'create') {
+        result = hub.createRoom(ws, msg.name, msg.avatar, msg.isPublic);
+      } else if (type === 'public') {
+        result = hub.joinPublic(ws, msg.name, msg.avatar);
+      } else {
+        result = hub.joinRoom(ws, msg.code, msg.name, msg.avatar);
+      }
       if (result.error) {
         fail(result.error);
         return;

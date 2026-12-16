@@ -2,7 +2,7 @@
   "name": "goose-doodle",
   "version": "1.0.0",
   "private": true,
-  "description": "GooseDoodle — a real-time draw-and-guess party game (skribbl.io style) with zero dependencies.",
+  "description": "Real-time draw and guess party game",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

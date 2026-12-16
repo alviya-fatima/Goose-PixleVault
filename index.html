@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GooseDoodle — draw &amp; guess party game</title>
-  <meta name="description" content="A goofy draw-and-guess party game for the flock. Make a public or private room, share the code, doodle silly words and race to guess. Honk when you win.">
+  <title>GooseDoodle - draw &amp; guess party game</title>
+  <meta name="description" content="Draw and guess game for 2-10 players. Make a private or public room, share the code and guess each other's doodles.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -67,7 +67,7 @@
             </div>
             <div class="or-row"><span>or</span></div>
             <button id="btn-join-public" class="btn sticker-sky btn-xl" type="button">Join a public room 🌍</button>
-            <p class="field-hint">We'll drop you into an open public room — or start a fresh one if the pond is quiet.</p>
+            <p class="field-hint">We'll drop you into an open public room, or start a fresh one if the pond is quiet.</p>
             <div class="steps" aria-label="How it works">
               <div class="step">
                 <span class="step-num">1</span>
@@ -183,8 +183,8 @@
             </div>
             <div class="lobby-cta">
               <button id="btn-start" class="btn btn-primary btn-xl" type="button">Start game</button>
-              <p id="lobby-wait" class="muted hidden">Waiting for the host to start…</p>
-              <p id="lobby-need" class="muted hidden">Share the code — at least 2 players are needed to start.</p>
+              <p id="lobby-wait" class="muted hidden">Waiting for the host to start...</p>
+              <p id="lobby-need" class="muted hidden">Share the code. At least 2 players are needed to start.</p>
             </div>
           </section>
         </div>
@@ -262,7 +262,7 @@
           <div id="chat-log" class="chat-log"></div>
           <div id="guess-note" class="guess-note hidden"></div>
           <form id="guess-form" class="guess-form" autocomplete="off">
-            <input id="guess-input" class="guess-input" type="text" maxlength="80" placeholder="Type your guess…" spellcheck="false">
+            <input id="guess-input" class="guess-input" type="text" maxlength="80" placeholder="Type your guess..." spellcheck="false">
             <button id="btn-guess" class="btn btn-secondary btn-sm" type="submit">Send</button>
           </form>
         </aside>
@@ -287,7 +287,7 @@
       <div id="results-podium" class="results-podium"></div>
       <div id="results-list" class="results-list"></div>
       <div id="results-actions" class="results-actions"></div>
-      <p id="results-wait" class="muted hidden">Waiting for the host…</p>
+      <p id="results-wait" class="muted hidden">Waiting for the host...</p>
     </div>
   </div>
 
