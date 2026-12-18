@@ -962,7 +962,8 @@ code {
 
   const $ = (id) => document.getElementById(id);
 
-  const AVATARS = Array.from({ length: 25 }, (_, i) => 'goose_' + String(i + 1).padStart(2, '0'));
+  const AVATARS = Array.from({ length: 25 }, (_, i) => 'goose_' + String(i + 1).padStart(2, '0'))
+    .filter((id) => id !== 'goose_14' && id !== 'goose_17');
   const PALETTE = [
     '#1f2937', '#6b7280', '#ef4444', '#f97316', '#eab308', '#84cc16',
     '#22c55e', '#14b8a6', '#06b6d4', '#3b82f6', '#6366f1', '#8b5cf6',
@@ -1097,13 +1098,14 @@ code {
   function buildAvatarGrid() {
     const grid = $('avatar-grid');
     grid.innerHTML = '';
-    AVATARS.forEach((avatar, i) => {
+    AVATARS.forEach((avatar) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'avatar-option';
       btn.dataset.avatar = avatar;
-      btn.title = 'Goose ' + (i + 1);
-      btn.setAttribute('aria-label', 'Goose avatar ' + (i + 1));
+      const number = Number(avatar.slice('goose_'.length));
+      btn.title = 'Goose ' + number;
+      btn.setAttribute('aria-label', 'Goose avatar ' + number);
       const img = document.createElement('img');
       img.className = 'avatar-img';
       img.src = avatarSrc(avatar);
