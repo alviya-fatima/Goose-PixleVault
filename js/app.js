@@ -2408,7 +2408,7 @@ body {
   const $ = (id) => document.getElementById(id);
 
   const AVATARS = Array.from({ length: 25 }, (_, i) => 'goose_' + String(i + 1).padStart(2, '0'))
-    .filter((id) => id !== 'goose_14' && id !== 'goose_17');
+    .filter((id) => !['goose_01', 'goose_04', 'goose_13', 'goose_14', 'goose_17', 'goose_19', 'goose_21'].includes(id));
   const PALETTE = [
     '#1f2937', '#6b7280', '#ef4444', '#f97316', '#eab308', '#84cc16',
     '#22c55e', '#14b8a6', '#06b6d4', '#3b82f6', '#6366f1', '#8b5cf6',
