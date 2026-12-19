@@ -2334,6 +2334,7 @@ body { background-color: var(--bg); background-image: none; }
 .field-label { color: #5d5140; }
 .text-input:focus, .guess-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(227, 179, 45, .22); }
 .code-input { background: #fff; }
+#btn-create { margin-top: 12px; }
 .btn-primary { background: #f2c84a; border-color: #dcae25; color: #3f3108; }
 .btn-primary:hover { background: #e8b92d; border-color: #c99712; color: #3a2c06; }
 .tool-btn.active { background: #f3cb55; border-color: #dcae25; color: #483608; }
@@ -2488,9 +2489,6 @@ body { background-color: var(--bg); background-image: none; }
     $('privacy-private').setAttribute('aria-pressed', String(!roomIsPublic));
     $('privacy-public').setAttribute('aria-pressed', String(roomIsPublic));
     $('btn-create').textContent = roomIsPublic ? 'Create public room' : 'Create private room';
-    $('privacy-note').textContent = roomIsPublic
-      ? 'Anyone can join this room from the home page. Friends can also use the code.'
-      : 'Only people with the 4-letter code can join.';
   }
 
   const board = new CanvasBoard($('draw-canvas'));
@@ -3310,9 +3308,7 @@ body { background-color: var(--bg); background-image: none; }
     setText('.home-topbar .topbar-note', '2-10 players, no account needed');
     setText('#make-title', 'Create a room');
     setText('#join-title', 'Join a room');
-    setText('.join-card .card-sub', 'Enter the 4-letter code from a friend.');
     setText('#btn-join-public', 'Join a public room');
-    setText('.join-card > .field-hint', 'Placed in an open public room, or a new one if none are open.');
     setText('#privacy-private small', 'Code only');
     setText('#privacy-public small', 'Anyone can join');
     setText('.word-modal .modal-title', 'Pick a word');
