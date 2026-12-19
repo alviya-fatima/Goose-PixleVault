@@ -1061,27 +1061,26 @@ body {
 
 .avatar-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
 .avatar-option {
-  padding: 4px;
-  background: #fff8e8;
-  border: 1.5px solid #fae2b7;
-  border-radius: 16px;
-  transition: transform .14s ease, background-color .14s ease, border-color .14s ease, box-shadow .14s ease;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 14px;
+  transition: transform .14s ease, filter .14s ease;
 }
-.avatar-option:nth-child(4n+2) { background: #fff3dd; border-color: #f4dcb5; }
-.avatar-option:nth-child(4n+3) { background: #fff2c8; border-color: #f6d88e; }
-.avatar-option:nth-child(4n) { background: #fffbf2; border-color: #f2e6ce; }
-.avatar-option .avatar-img { border-radius: 12px; }
+.avatar-option .avatar-img { border-radius: 14px; }
 .avatar-option:hover {
-  background: #fffbeb;
-  border-color: #e9c85c;
+  background: transparent;
+  border-color: transparent;
   transform: translateY(-2px);
-  box-shadow: 0 3px 0 #f5e4a6;
+  box-shadow: none;
+  filter: drop-shadow(0 5px 5px rgba(147, 101, 22, .22));
 }
 .avatar-option.selected {
-  background: #fff4bf;
-  border-color: #ecb920;
-  box-shadow: 0 0 0 3px rgba(245, 192, 38, .28), 0 3px 0 #f5dc8d;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
   transform: scale(1.04);
+  filter: drop-shadow(0 0 5px rgba(243, 185, 30, .6));
 }
 
 .privacy-btn {
@@ -1665,6 +1664,7 @@ body::after {
   outline: 3px solid rgba(185, 130, 12, .55);
   outline-offset: 2px;
 }
+.avatar, .chat-avatar { background: transparent; border: 0; }
 .avatar-option { position: relative; overflow: visible; }
 .avatar-option.selected { z-index: 1; }
 .avatar-option.selected::after {
@@ -1945,8 +1945,8 @@ body::after {
   .brand-text p { font-size: 11px; }
   .topbar-note { display: none; }
   .avatar-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-  .avatar-option { border-radius: 13px; padding: 3px; }
-  .avatar-option .avatar-img { border-radius: 10px; }
+  .avatar-option { border-radius: 11px; padding: 0; }
+  .avatar-option .avatar-img { border-radius: 11px; }
   .avatar-option.selected::after { top: -4px; right: -4px; width: 17px; height: 17px; font-size: 9px; }
   .join-row { gap: 6px; }
   .code-input { font-size: 18px; letter-spacing: 4px; padding-left: 10px; }
