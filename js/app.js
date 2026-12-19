@@ -3307,9 +3307,7 @@ body { background-color: var(--bg); background-image: none; }
       const el = document.querySelector(selector);
       if (el) el.textContent = text;
     };
-    setText('.home-topbar .brand-text p', 'draw and guess with friends');
     setText('.home-topbar .topbar-note', '2-10 players, no account needed');
-    setText('.lobby-top .brand-text p', 'lobby');
     setText('#make-title', 'Create a room');
     setText('#join-title', 'Join a room');
     setText('.join-card .card-sub', 'Enter the 4-letter code from a friend.');
