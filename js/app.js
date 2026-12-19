@@ -2290,6 +2290,84 @@ code { font-family: var(--font-mono); background: var(--surface-2); border: 1px 
   .podium-medal { padding: 0; }
   .footer { justify-content: center; text-align: center; }
 }
+
+:root {
+  --bg: #fbf8e9;
+  --surface: #ffffff;
+  --surface-2: #f7f8ee;
+  --ink: #263326;
+  --muted: #687264;
+  --faint: #98a08e;
+  --line: #e5e7d5;
+  --line-soft: #eef0e2;
+  --line-strong: #cfd4bf;
+  --accent: #2f8256;
+  --accent-strong: #236641;
+  --accent-soft: #ecf6ee;
+  --pink: #e5b735;
+  --pink-deep: #c6981d;
+  --lavender: #f9efc4;
+  --lavender-soft: #fff9e2;
+  --mint: #2f8256;
+  --mint-soft: #ecf6ee;
+  --sky: #2f8256;
+  --sky-soft: #ecf6ee;
+  --butter: #f6dc7a;
+  --butter-soft: #fff8dc;
+  --green: #2f8256;
+  --green-soft: #edf7ef;
+  --green-line: #bfe0c9;
+  --blue: #2f8256;
+  --blue-soft: #ecf6ee;
+  --red: #c0442f;
+}
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(680px 320px at 8% -8%, rgba(247, 214, 108, .18), transparent 70%),
+    radial-gradient(640px 320px at 102% 108%, rgba(77, 152, 108, .10), transparent 72%);
+  background-attachment: fixed;
+}
+.brand-goose { background: #fff8d9; border-color: #ecdc9f; }
+.brand-goose path:first-child { fill: #fffefa; stroke: #304b3a; }
+.brand-goose path:nth-of-type(2) { fill: #ecc044; stroke: #304b3a; }
+.brand-goose path:nth-of-type(3) { stroke: #2f8256; }
+.brand-goose circle { fill: #304b3a; }
+.brand-dot { color: #e3b32d; }
+
+#app .card, #app .players-panel, #app .chat-panel { box-shadow: 0 1px 2px rgba(47, 74, 58, .05); }
+#app .home-card { box-shadow: inset 0 3px 0 #f3d66b, 0 1px 2px rgba(47, 74, 58, .05); }
+#app .join-card { box-shadow: inset 0 3px 0 #9fd0b1, 0 1px 2px rgba(47, 74, 58, .05); }
+.field-label { color: #51604f; }
+.text-input:focus, .guess-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47, 130, 86, .14); }
+.code-input { background: #fffdf6; }
+
+#btn-copy { background: #fff8df; border-color: #ead58f; color: #5f4b12; }
+#btn-copy:hover { background: #fff3c8; border-color: #d9bf68; }
+.privacy-pill.is-private { background: var(--accent-soft); border-color: #c5dfcd; color: #236641; }
+.privacy-pill.is-private::before { background: var(--accent); }
+.privacy-pill.is-public { background: #fff6cf; border-color: #ecd88e; color: #6d5511; }
+.privacy-pill.is-public::before { background: #d9a61a; }
+.step-num, .step:nth-child(2) .step-num, .step:nth-child(3) .step-num { background: #fff6d6; border-color: #ecd993; color: #70560f; }
+.avatar-option.selected::after { background: #f2c84a; border-color: #fff; color: #35503a; box-shadow: 0 1px 3px rgba(47, 74, 58, .22); }
+
+.room-pill { background: #fffdf3; border-color: #e9dca8; box-shadow: 0 1px 2px rgba(47, 74, 58, .04); }
+.room-code { color: #28553b; }
+.lobby-player.is-host { background: #f7fbf7; border-color: #d8e8dc; }
+.host-badge { background: #edf7ef; border-color: #c5dfcd; color: #236641; }
+.you-tag { background: #fff5cf; border-color: #ecd88e; color: #6c5310; }
+
+.gp.is-drawer { background: #fff7da; border-color: #ecd88e; }
+.gp.is-drawer .you-tag { background: #fffdf3; border-color: #e3c973; }
+.gp-draw { background: #d9a61a; }
+.wc-diff { background: #fff6d6; border-color: #ecd993; color: #6d5511; }
+.overlay { background: rgba(28, 43, 32, .42); }
+.modal { box-shadow: 0 20px 40px -16px rgba(31, 53, 38, .25); }
+.place-1 .podium-medal { color: #7a5c0d; }
+.place-1 .podium-block { background: #fff4c8; border-color: #ecd27e; color: #6b500d; }
+.place-2 .podium-block { background: var(--green-soft); border-color: var(--green-line); color: #236641; }
+.place-3 .podium-block { background: #f7f8f2; border-color: var(--line); color: #596653; }
+.toast { background: #203a2c; border-color: #203a2c; }
 `;
 
   function applyTheme(css) {
@@ -3155,7 +3233,7 @@ code { font-family: var(--font-mono); background: var(--surface-2); border: 1px 
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-    const colors = ['#ffd45f', '#ffb347', '#f6a623', '#ffe9a8', '#fff4d0', '#f28b30', '#ffcf6a', '#e9762b'];
+    const colors = ['#f2c84a', '#e3b32d', '#f6dc7a', '#2f8256', '#7fbd97', '#fff0b8', '#d9a61a', '#a9d9ba'];
     confettiPieces = [];
     for (let i = 0; i < 170; i++) {
       confettiPieces.push({
