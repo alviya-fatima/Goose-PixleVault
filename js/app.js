@@ -3341,12 +3341,6 @@ body {
       if (title) title.textContent = copy[0];
       if (desc) desc.textContent = copy[1];
     });
-    const foot = document.querySelector('.home-foot');
-    if (foot) {
-      if (foot.firstElementChild) foot.firstElementChild.textContent = 'GooseDoodle';
-      const links = foot.querySelector('.footer-links');
-      if (links) links.textContent = 'v1.0';
-    }
     setText('.word-modal .modal-title', 'Pick a word');
     setText('.word-modal > .muted', 'Choose a word for everyone else to guess.');
     setText('.results-title', 'Game over');
